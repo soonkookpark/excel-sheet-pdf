@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>시트 PDF</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="boot" class="boot-screen" role="status" aria-live="polite" aria-busy="true">
+    <div class="boot-card">
+      <div class="logo boot-logo">S↗</div>
+      <span id="boot-spinner" class="spinner spinner-large" aria-hidden="true"></span>
+      <h2 id="boot-title">시트 PDF를 시작하고 있어요</h2>
+      <p id="boot-detail">화면과 파일 처리 기능을 연결하고 있습니다.</p>
+      <div id="boot-help" class="boot-help" hidden>시작이 평소보다 오래 걸리고 있습니다. 잠시 기다리거나 연결을 다시 확인해주세요.</div>
+      <button id="boot-retry" hidden>연결 다시 확인</button>
+    </div>
+  </div>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">S↗</div>
+      <div><h1>시트 PDF</h1><p>필요한 시트만 골라, 파일별 PDF로 한 번에.</p></div>
+    </div>
+    <span class="local">● 내 PC에서 안전하게 처리</span>
+  </header>
+  <main class="layout">
+    <section id="files-column" class="column files-column" aria-label="엑셀 파일">
+      <div class="heading">엑셀 파일 <span id="filecount" class="count">0</span></div>
+      <button id="add" class="add primary" title="Ctrl / Shift로 여러 파일을 선택하거나 파일을 창에 끌어 놓으세요.">＋ 여러 파일 추가</button>
+      <div class="addhint">Ctrl / Shift로 여러 파일 선택<br>또는 파일 여러 개를 끌어 놓으세요.</div>
+      <div id="files" class="list"></div>
+      <div id="import-progress" class="import-progress" role="region" aria-label="파일 처리 상태" hidden></div>
+      <div class="note" title="지원 형식: XLSX · XLSM · XLSB · XLS">원본 파일은 변경하지 않습니다.</div>
+    </section>
+    <section class="column" aria-label="시트 선택">
+      <div class="heading">시트 선택 <span id="sheetcount" class="count">0</span></div>
+      <div class="tools"><button id="all">전체 선택</button><button id="none">선택 해제</button></div>
+      <div id="sheets" class="list"></div>
+      <div class="note">시트 순서는 원본 순서로 저장됩니다.<br>숨겨진 시트는 선택할 수 없습니다.</div>
+    </section>
+    <section class="preview" aria-label="PDF 미리보기">
+      <div class="previewbar">
+        <div><strong id="previewtitle">PDF 미리보기</strong><p id="previewhint">Excel의 인쇄 영역과 용지 설정을 반영합니다.</p></div>
+        <button id="preview">선택 시트 미리보기</button>
+      </div>
+        <div class="preview-surface">
+          <div id="viewer" class="viewer"></div>
+          <div id="preview-loading" class="preview-loading" role="status" aria-live="polite" hidden>
+            <div class="preview-loading-card">
+              <div class="sheet-skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="spinner" aria-hidden="true"></span>
+              <strong id="preview-loading-title">미리보기를 준비하고 있어요</strong>
+              <p id="preview-loading-detail">선택한 시트를 확인하고 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      <div class="pager">
+        <button id="prev" aria-label="이전 페이지">‹</button><span id="pages">—</span>
+        <button id="next" aria-label="다음 페이지">›</button>
+      </div>
+    </section>
+  </main>
+  <footer class="bottom">
+    <div class="destination">
+      <button id="folder">저장 폴더 선택</button> <button id="openfolder" hidden>폴더 열기 ↗</button>
+      <div id="path" class="path">PDF를 저장할 폴더를 선택하세요.</div>
+    </div>
+    <div id="status" class="status">파일을 추가하여 시작하세요.</div>
+    <button id="convert" class="primary convert">일괄 PDF 변환</button>
+  </footer>
+  <div id="toast" class="toast" role="alert" hidden></div>
+</body>
+</html>

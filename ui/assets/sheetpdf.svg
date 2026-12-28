@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>시트 PDF</title>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="#3862e8"/>
+  <path d="M72 41H143L183 81V205Q183 217 171 217H72Q60 217 60 205V53Q60 41 72 41Z"
+        fill="#ffffff"/>
+  <path d="M143 41V70Q143 81 154 81H183Z" fill="#dce6ff"/>
+  <g stroke="#5279db" stroke-width="5.5" stroke-linejoin="round">
+    <rect x="80" y="104" width="83" height="67" rx="3" fill="#eff4ff"/>
+    <path d="M80 126H163M80 148H163M110 104V171" fill="none"/>
+  </g>
+  <path d="M82 190H117" fill="none" stroke="#b5c8f4" stroke-width="6" stroke-linecap="round"/>
+  <rect x="143" y="156" width="90" height="78" rx="23" fill="#ee5a69" stroke="#315edb" stroke-width="7"/>
+  <path d="M164 195H211M196 180L211 195L196 210" fill="none"
+        stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
